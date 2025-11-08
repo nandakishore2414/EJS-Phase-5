@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth App - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        .welcome {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+        }
+        .features {
+            margin: 30px 0;
+        }
+        .features h3 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Authentication System</h1>
+        
+        <div class="welcome">
+            <% if (user) { %>
+                <p>Welcome back, <strong><%= user.username %></strong>! 👋</p>
+                <p>You are logged in as: <strong><%= user.role %></strong></p>
+            <% } else { %>
+                <p>Welcome! Please register or login to continue.</p>
+            <% } %>
+        </div>
+
+        <div class="nav">
+            <% if (!user) { %>
+                <a href="/register"> Register</a>
+                <a href="/login"> Login</a>
+            <% } else { %>
+                <a href="/dashboard">📊 Dashboard</a>
+                <% if (user.role === 'admin') { %>
+                    <a href="/users">👥 Manage Users</a>
+                <% } %>
+                <a href="/logout">🚪 Logout</a>
+            <% } %>
+        </div>
+
+        <!-- <div class="features">
+            <h3>✨ Features Included:</h3>
+            <ul>
+                <li>User Registration & Login</li>
+                <li>Password Hashing with bcrypt</li>
+                <li>Session-based Authentication</li>
+                <li>Protected Routes</li>
+                <li>Admin User Management</li>
+                <li>Enable/Disable Users</li>
+                <li>Responsive Design</li>
+            </ul>
+        </div> -->
+
+        <% if (user && user.role === 'admin') { %>
+            <div style="background: #e7f3ff; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                <h3>🛠️ Admin Panel</h3>
+                <p>As an administrator, you can:</p>
+                <ul>
+                    <li>View all registered users</li>
+                    <li>Enable or disable user accounts</li>
+                    <li>Monitor user activity</li>
+                </ul>
+                <p><a href="/users" style="color: #007bff; text-decoration: none; font-weight: bold;">→ Go to User Management</a></p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

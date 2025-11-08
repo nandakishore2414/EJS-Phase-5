@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Auth App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .welcome {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .user-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .user-info {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .admin-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .logout-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="welcome">🎉 Welcome to Your Dashboard!</h1>
+            <p class="subtitle">Manage your account and explore features</p>
+            <div class="user-badge">
+                <i class="fas fa-user"></i> Hello, <%= user.username %>!
+            </div>
+        </div>
+
+        <div class="user-info">
+            <h2><i class="fas fa-id-card"></i> Your Profile Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Username</div>
+                    <div class="info-value"><%= user.username %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email Address</div>
+                    <div class="info-value"><%= user.email %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Account Role</div>
+                    <div class="info-value" style="color: #667eea;"><%= user.role %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Member Since</div>
+                    <div class="info-value">
+                        <% if (user.createdAt) { %>
+                            <%= new Date(user.createdAt).toLocaleDateString() %>
+                        <% } else { %>
+                            Recently
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-cards">
+            <div class="card" onclick="window.location.href='/profile'">
+                <i class="fas fa-user-edit"></i>
+                <h3>Edit Profile</h3>
+                <p>Update your personal information and preferences</p>
+                <a href="#" class="btn">Manage Profile</a>
+            </div>
+            
+            <div class="card" onclick="window.location.href='/settings'">
+                <i class="fas fa-cog"></i>
+                <h3>Account Settings</h3>
+                <p>Change password, email, and notification settings</p>
+                <a href="#" class="btn">Settings</a>
+            </div>
+            
+            <% if (user.role === 'admin') { %>
+            <div class="card" onclick="window.location.href='/users'">
+                <i class="fas fa-users-cog"></i>
+                <h3>User Management</h3>
+                <p>Manage all registered users and their permissions</p>
+                <a href="/users" class="btn">Manage Users</a>
+            </div>
+            <% } %>
+        </div>
+
+        <% if (user.role === 'admin') { %>
+        <div class="admin-section">
+            <h3><i class="fas fa-shield-alt"></i> Administrator Panel</h3>
+            <p>You have access to administrative functions. Use them responsibly to manage the system and users.</p>
+            <div style="margin-top: 15px;">
+                <a href="/users" class="btn" style="background: white; color: #e74c3c;">Go to Admin Panel</a>
+            </div>
+        </div>
+        <% } %>
+
+        <div class="logout-section">
+            <button class="logout-btn" onclick="window.location.href='/logout'">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Welcome animation
+            const welcome = document.querySelector('.welcome');
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                welcome.style.transition = 'all 0.8s ease';
+                welcome.style.opacity = '1';
+                welcome.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
